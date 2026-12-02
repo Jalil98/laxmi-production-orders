@@ -1,0 +1,12 @@
+# Usulan pembaruan library otomatis (pull request mingguan) agar celah keamanan cepat tertutup.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

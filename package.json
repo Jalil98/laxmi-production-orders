@@ -1,0 +1,35 @@
+{
+  "name": "laxmi-production",
+  "version": "2.2.0",
+  "private": true,
+  "description": "LAXMI Tailors production management starter",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "setup": "node scripts/migrate.js",
+    "create-admin": "node scripts/create-admin.js",
+    "reset-password": "node scripts/reset-password.js",
+    "seed:demo": "node seed.js",
+    "set-email": "node scripts/set-email.js",
+    "check:secrets": "node scripts/check-secrets.js",
+    "hooks:install": "git config core.hooksPath .githooks"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.8.2",
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.4",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.0",
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

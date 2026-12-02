@@ -1,0 +1,12 @@
+# Akhir baris konsisten (LF) untuk semua file teks; skrip Windows tetap CRLF.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+# File biner
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.pdf binary

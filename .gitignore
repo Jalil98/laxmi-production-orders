@@ -1,0 +1,48 @@
+# =========================================================
+# Jangan pernah meng-commit file di bawah ini.
+# Pemeriksa otomatis: npm run check:secrets (juga jalan saat commit & push).
+# =========================================================
+
+# Rahasia & konfigurasi server (password database, SMTP, SESSION_SECRET)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.npmrc
+
+# Data asli customer & staf
+uploads
+backups/
+backup/
+*.sql.gz
+*.dump
+*.backup
+*.bak
+*.sqlite
+*.db
+*.csv
+*.xlsx
+*.xls
+Production-Order-*.pdf
+Production-Order-*.jpg
+Production-Order-*.png
+
+# Dependensi & hasil build
+node_modules
+npm-debug.log*
+*.log
+coverage/
+.cache/
+
+# Sistem operasi & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

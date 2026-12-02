@@ -1,0 +1,48 @@
+# Pemeriksaan otomatis setiap push & pull request:
+# 1) tidak ada file rahasia / data pribadi, 2) kode bisa dibaca Node, 3) migrasi database berjalan,
+# 4) tidak ada kerentanan berat di library.
+name: Pemeriksaan
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: laxmi_ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Cek file rahasia & data pribadi
+        run: node scripts/check-secrets.js
+      - name: Pasang dependensi
+        run: npm ci
+      - name: Cek sintaks
+        run: |
+          node --check server.js
+          for f in lib/*.js scripts/*.js seed.js; do node --check "$f"; done
+          for f in public/js/*.js; do node --input-type=module --check < "$f"; done
+      - name: Uji migrasi database (dua kali, harus aman diulang)
+        env:
+          DATABASE_URL: postgresql://postgres:ci-only-password@localhost:5432/laxmi_ci
+        run: |
+          npm run setup
+          npm run setup
+      - name: Audit keamanan library
+        run: npm audit --omit=dev --audit-level=high

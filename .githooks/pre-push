@@ -1,0 +1,3 @@
+#!/bin/sh
+# Pemeriksaan terakhir sebelum push ke GitHub.
+node scripts/check-secrets.js || exit 1

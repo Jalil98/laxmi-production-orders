@@ -1,0 +1,3 @@
+#!/bin/sh
+# Batalkan commit jika ada file rahasia/data pribadi yang ikut. Pasang sekali: npm run hooks:install
+node scripts/check-secrets.js --staged || exit 1
