@@ -15,7 +15,7 @@
     "hooks:install": "git config core.hooksPath .githooks"
   },
   "dependencies": {
-    "bcryptjs": "^2.4.3",
+    "bcryptjs": "^3.0.3",
     "compression": "^1.8.2",
     "connect-pg-simple": "^10.0.0",
     "dotenv": "^16.4.7",
